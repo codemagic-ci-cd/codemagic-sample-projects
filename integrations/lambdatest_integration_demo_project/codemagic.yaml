@@ -1,6 +1,6 @@
 workflows:
   react-native-android:
-    name: Integrations LambdaTest React Native Android
+    name: Integrations TestMu AI React Native Android
     max_build_duration: 120
     instance_type: mac_mini_m2
     environment:
@@ -32,11 +32,11 @@ workflows:
         script: |
           export LATEST_GOOGLE_PLAY_BUILD_NUMBER=$(($(google-play get-latest-build-number --package-name "$PACKAGE_NAME") + 1))
           cd android && ./gradlew assembleRelease
-      - name: Submitting app to LambdaTest
+      - name: Submitting app to TestMu AI
         script: |
             curl --location \
               --request POST "https://manual-api.lambdatest.com/app/upload/realDevice" \
-              --header "Authorization: Basic $LAMBDATEST" \
+              --header "Authorization: Basic $LAMBDATEST_AUTH" \
               --form "name='lambda1'" \
               --form "appFile=@/path/to/file"
     artifacts:
@@ -63,7 +63,7 @@ workflows:
         track: alpha   # Any default or custom track that is not in ‘draft’ status
   
   react-native-ios:
-      name: Integrations LambdaTest React Native iOS
+      name: Integrations TestMu AI React Native iOS
       max_build_duration: 120
       instance_type: mac_mini_m2
       environment:
@@ -107,11 +107,11 @@ workflows:
             xcode-project build-ipa \
               --workspace "$CM_BUILD_DIR/ios/$XCODE_WORKSPACE" \
               --scheme "$XCODE_SCHEME" 
-        - name: Submitting app to LambdaTest
+        - name: Submitting app to TestMu AI
           script: |
               curl --location \
                 --request POST "https://manual-api.lambdatest.com/app/upload/realDevice" \
-                --header "Authorization: Basic $LAMBDATEST" \
+                --header "Authorization: Basic $LAMBDATEST_AUTH" \
                 --form "name='lambda1'" \
                 --form "appFile=@/path/to/file"
       artifacts:
